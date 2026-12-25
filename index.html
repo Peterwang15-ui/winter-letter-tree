@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="zh">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>冬日来信 · Merry Christmas</title>
+  <style>
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 50% 65%, #103637, #04151e 55%, #020810);
+      color: #ffe3ac;
+      text-align: center;
+      font:
+        14px Georgia,
+        serif;
+    }
+    canvas {
+      display: block;
+      touch-action: none;
+      cursor: grab;
+    }
+    header,
+    footer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      pointer-events: none;
+    }
+    header {
+      top: 4vh;
+      letter-spacing: 4px;
+      font-size: 12px;
+    }
+    h1 {
+      font: italic clamp(32px, 6vh, 66px) Georgia;
+      margin: 8px;
+      letter-spacing: 0;
+      text-shadow: 0 0 22px #ffa44870;
+    }
+    footer {
+      bottom: 3vh;
+    }
+    button {
+      pointer-events: auto;
+      background: #072027bb;
+      color: inherit;
+      border: 1px solid #ffda9466;
+      border-radius: 30px;
+      padding: 10px 18px;
+      margin: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #37504e;
+    }
+    dialog {
+      background: #031118f5;
+      color: inherit;
+      border: 0;
+      width: 100%;
+      max-width: 100%;
+      height: 100%;
+      max-height: 100%;
+      padding: 0;
+    }
+    #grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 12px;
+      padding: 20px;
+    }
+    #grid img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      cursor: pointer;
+    }
+    #big {
+      display: block;
+      width: 96%;
+      height: 82dvh;
+      object-fit: contain;
+      margin: 2vh auto;
+    }
+    body {
+      background: #010309;
+      overflow: hidden;
+      color: #e5edff;
+    }
+    header {
+      top: auto;
+      bottom: 5%;
+      opacity: 0;
+      transition: opacity 2s;
+      font-size: clamp(11px, 1.6vh, 17px);
+      letter-spacing: 3px;
+    }
+    h1 {
+      font:
+        italic clamp(32px, min(7vh, 10vw), 96px) 'Edwardian Script ITC',
+        'Segoe Script',
+        Georgia;
+      letter-spacing: -1px;
+      text-shadow: 0 0 22px #bcdcff;
+      margin: 0 0 6px;
+    }
+    footer {
+      bottom: auto;
+      top: 12px;
+      right: 12px;
+      left: auto;
+      opacity: 0.25;
+      transition: 0.5s;
+    }
+    footer:hover,
+    footer:focus-within,
+    footer.active {
+      opacity: 1;
+    }
+    footer button {
+      background: #09122655;
+      border-color: #ccdfff45;
+      font-size: 12px;
+      padding: 7px 13px;
+    }
+    header {
+      bottom: 3%;
+      transition: none;
+      font-size: min(1.65vh, 2.8vw);
+      letter-spacing: 0.14em;
+      color: #fff9e9;
+    }
+    h1 {
+      padding: 0 0.55em;
+      margin: auto;
+      width: fit-content;
+      font-size: min(8vh, 11vw);
+      color: #fff;
+    }
+    footer {
+      opacity: 0;
+    }
+    footer:hover {
+      opacity: 1;
+    }
+    footer {
+      opacity: 1;
+      z-index: 2;
+      max-width: calc(100vw - 16px);
+      right: 8px;
+      top: 8px;
+      text-align: right;
+    }
+    footer button {
+      margin: 2px;
+      padding: 6px 9px;
+    }
+    #timeline {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: min(310px, 82vw);
+      margin: 5px 2px 0 auto;
+      padding: 5px 12px;
+      border: 1px solid #fbdfaa40;
+      border-radius: 22px;
+      background: #061126b8;
+      color: #ffe8bf;
+      font: 12px monospace;
+    }
+    #seek {
+      accent-color: #ffda94;
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+      touch-action: none;
+    }
+    @media (max-width: 680px) {
+      footer button {
+        font-size: 11px;
+        padding: 5px 6px;
+        margin: 1px;
+      }
+    }
+    #viewer::backdrop {
+      background: transparent;
+    }
+    #viewer {
+      overflow: hidden;
+    }
+    #viewer[open] {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 3vh, 32px);
+    }
+    #mount {
+      --rim: clamp(9px, 1.7vmin, 21px);
+      position: relative;
+      padding: var(--rim);
+      background:
+        linear-gradient(135deg, #18364a, #07172b 45%, #17354a) padding-box,
+        linear-gradient(
+            125deg,
+            #8c5b27,
+            #fff2bf 15%,
+            #b38245 34%,
+            #fff6d1 52%,
+            #936127 72%,
+            #ffe9a9 92%,
+            #855121
+          )
+          border-box;
+      border: 3px solid transparent;
+      box-shadow:
+        0 20px 54px #0009,
+        0 0 33px #edbf601c,
+        inset 0 0 0 2px #07111d,
+        inset 0 0 0 3px #bb924f;
+    }
+    #mount:before {
+      content: '';
+      position: absolute;
+      inset: calc(var(--rim) * 0.46);
+      border: 1px solid #d8b5778c;
+      pointer-events: none;
+    }
+    #mount:after {
+      content: '⟡  ✦  ⟡';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translate(-50%, -56%);
+      background: #0b2032;
+      border: 1px solid #dab571;
+      border-radius: 100%;
+      padding: 1px 16px;
+      color: #ffe4a6;
+      font-size: var(--rim);
+      text-shadow: 0 0 8px #ffcf66;
+    }
+    #mount i {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: calc(var(--rim) * 2.7);
+      height: calc(var(--rim) * 2.7);
+      background: linear-gradient(135deg, #fbe4a5, #97612c 37%, #ffecb4 50%);
+      clip-path: polygon(0 0, 100% 0, 38% 14%, 22% 22%, 14% 38%, 0 100%);
+      pointer-events: none;
+    }
+    #mount i:nth-of-type(2) {
+      left: auto;
+      right: 0;
+      transform: scaleX(-1);
+    }
+    #mount i:nth-of-type(3) {
+      top: auto;
+      bottom: 0;
+      transform: scaleY(-1);
+    }
+    #mount i:nth-of-type(4) {
+      inset: auto 0 0 auto;
+      transform: rotate(180deg);
+    }
+    #big {
+      width: auto;
+      height: auto;
+      max-width: calc(90vw - 2 * var(--rim) - 8px);
+      max-height: calc(89dvh - 2 * var(--rim) - 90px);
+      margin: 0;
+      box-shadow:
+        0 0 0 1px #ffecb9,
+        0 0 0 3px #936632;
+    }
+    #controlsToggle {
+      position: fixed;
+      z-index: 3;
+      right: 6px;
+      top: 5px;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      margin: 0;
+      border: none;
+      background: transparent;
+      color: #fff5dc;
+      font: 20px Georgia;
+      letter-spacing: 2px;
+      opacity: 0.35;
+      transition: opacity 0.25s;
+    }
+    #controlsToggle:hover,
+    #controlsToggle:focus-visible,
+    #controlsToggle[aria-expanded='true'] {
+      opacity: 1;
+    }
+    #controls {
+      top: 6px;
+      right: 6px;
+      box-sizing: border-box;
+      padding: 4px 44px 6px 6px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-5px);
+      transition:
+        opacity 0.25s,
+        transform 0.25s,
+        visibility 0.25s;
+      pointer-events: none;
+    }
+    #controls.active {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      pointer-events: auto;
+    }
+    #controls #timeline {
+      box-sizing: border-box;
+      width: min(310px, 100%);
+      background: #06112677;
+      border-color: transparent;
+    }
+    #controls #seek {
+      width: 100%;
+      height: 14px;
+    }
+  </style>
+  <canvas></canvas>
+  <header>
+    <h1>Merry Christmas</h1>
+    <span>愿星光照亮每一个冬夜</span>
+  </header>
+  <audio id="music"></audio
+  ><button id="controlsToggle" aria-label="播放控制" aria-expanded="false" aria-controls="controls">
+    ···
+  </button>
+  <footer id="controls">
+    <button id="sound">开启原声</button><button id="replay">重播</button><button id="pause">暂停</button
+    ><button id="album">相册</button><button id="full">全屏</button><button id="swap">换挂球</button
+    ><label id="timeline"
+      ><span id="elapsed">0:00</span
+      ><input
+        id="seek"
+        type="range"
+        min="0"
+        max="49.55"
+        step="0.05"
+        value="0"
+        aria-label="播放进度"
+      /><span>0:49</span></label
+    >
+  </footer>
+  <dialog id="gallery">
+    <button style="position: sticky; top: 8px" onclick="gallery.close()">返回圣诞树</button>
+    <div id="grid"></div>
+  </dialog>
+  <dialog id="viewer">
+    <div id="mount"><img id="big" alt="照片" /><i></i><i></i><i></i><i></i></div>
+    <div>
+      <button onclick="showPhoto(current-1)">上一张</button><button onclick="closePhoto()">关闭</button
+      ><button onclick="showPhoto(current+1)">下一张</button>
+    </div>
+  </dialog>
+  <script src="config.js"></script>
+  <script src="examples.js"></script>
+  <script src="starlight.js"></script>
+  <script src="letter.js"></script>
+</html>

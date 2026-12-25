@@ -1,0 +1,12 @@
+assets/*
+!assets/.gitkeep
+.env*
+*.key
+*.pem
+*.zip
+cloudbaserc.json
+.cloudbase/
+node_modules/
+.DS_Store
+Thumbs.db
+!assets/music.m4a
